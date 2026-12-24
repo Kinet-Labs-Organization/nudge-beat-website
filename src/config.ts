@@ -24,7 +24,7 @@ export const company = {
   social: [
     { label: 'Instagram', url: 'https://www.instagram.com/kinetlabswork' },
     { label: 'Facebook', url: 'https://www.facebook.com/kinetlabswork' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/kinet-labs-works' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/kinet-labs-work' },
   ],
 } as const;
 
