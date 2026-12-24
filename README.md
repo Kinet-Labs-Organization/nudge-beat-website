@@ -19,7 +19,8 @@ Needs Node 22.12 or newer.
 
 | What | Where |
 |---|---|
-| Company name, address, email, phone, social links | `src/config.ts` |
+| Company name, address, email, phone, Kinet Labs social links | `company` in `src/config.ts` |
+| Nudge Beat social links (footer, contact page and the search-engine profile list) | `social` in `product` in `src/config.ts` |
 | Prices and what the plan includes | `pricing` in `src/config.ts` |
 | Which country gets which price, and its RPM | `countries` in `src/config.ts` |
 | Free access button, email text and notice | `access` in `src/config.ts` |

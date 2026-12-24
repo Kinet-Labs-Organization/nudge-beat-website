@@ -20,6 +20,7 @@ export const company = {
   phoneHref: 'tel:+916290061251',
   hours: 'Monday to Saturday, 10:00 AM to 8:00 PM India time',
   grievanceContact: 'Suman Mandal',
+  /** Kinet Labs Work's own profiles, shown on the contact page. */
   social: [
     { label: 'Instagram', url: 'https://www.instagram.com/kinetlabswork' },
     { label: 'Facebook', url: 'https://www.facebook.com/kinetlabswork' },
@@ -42,7 +43,13 @@ export const product = {
   /** Where Login goes. While it is empty, Login explains that the Studio isn't open yet. */
   studioUrl: (import.meta.env.VITE_STUDIO_URL ?? '') as string,
   /** What the QR codes on the home page open. */
-  demoUrl: siteUrl || 'https://www.kinetlabswork.com/nudge-beat',
+  demoUrl: siteUrl || 'https://nudgebeat.kinetlabswork.com',
+  /** Nudge Beat's own profiles. Shown in the footer and on the contact page, and listed for search engines (sameAs). */
+  social: [
+    { label: 'Instagram', url: 'https://www.instagram.com/nudgebeat' },
+    { label: 'Facebook', url: 'https://www.facebook.com/nudgebeat' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/showcase/nudge-beat' },
+  ],
 };
 
 // ---------- Pricing ----------

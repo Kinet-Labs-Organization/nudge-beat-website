@@ -362,7 +362,7 @@ details p { padding-bottom: 20px; color: var(--soft); max-width: 62ch; }
 
 /* Footer */
 .site-footer { margin: 0 12px 12px; border-radius: 36px; background: var(--band); color: var(--ink); padding-block: clamp(40px, 5vw, 72px) 32px; }
-.footer-top { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; padding-bottom: 48px; }
+.footer-top { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding-bottom: 48px; }
 .maker { display: grid; gap: 14px; align-content: start; justify-items: start; }
 .maker .logo { font-size: 1.75rem; } .maker .logo svg { width: 48px; height: 48px; }
 .maker p { color: var(--soft); max-width: 20em; }

@@ -32,6 +32,10 @@ export function Footer() {
             <Link to="/contact">Contact</Link>
             <a href={mailto('Nudge Beat')}>Email us</a>
           </nav>
+          <nav aria-label="Follow Nudge Beat">
+            <h2>Follow</h2>
+            {product.social.map((s) => <a key={s.label} href={s.url} rel="me">{s.label}</a>)}
+          </nav>
         </div>
         <div className="fine-print">
           <p>

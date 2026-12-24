@@ -5,6 +5,7 @@ import { StaticRouter } from 'react-router-dom';
 import { App } from './App';
 
 export { routes, notFound } from './routes';
+export { company, product } from './config';
 export const siteUrl = import.meta.env.VITE_SITE_URL ?? '';
 
 export const render = (path: string) =>

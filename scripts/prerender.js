@@ -7,7 +7,7 @@ import { appendFileSync, readFileSync, readdirSync, rmSync, writeFileSync } from
 
 const dist = new URL('../dist/', import.meta.url);
 const server = new URL('../dist-server/', import.meta.url);
-const { render, routes, notFound, siteUrl } = await import(new URL('entry-server.js', server).href);
+const { render, routes, notFound, siteUrl, product, company } = await import(new URL('entry-server.js', server).href);
 
 const template = readFileSync(new URL('index.html', dist), 'utf8');
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -20,6 +20,23 @@ if (!siteUrl) {
 const font = readdirSync(new URL('static/', dist)).find((f) => /^inter-latin-wght-normal-.*\.woff2$/.test(f));
 if (!font) throw new Error('Could not find the Inter latin font in dist/static to preload.');
 
+// Tells search engines who runs the site and which social profiles belong to it (on the home page only).
+// A JSON data block is not run as a script, so the Content-Security-Policy needs no hash for it.
+const organization = () => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: product.name,
+  url: `${siteUrl}/`,
+  logo: `${siteUrl}/icon-512.png`,
+  sameAs: product.social.map((s) => s.url),
+  parentOrganization: {
+    '@type': 'Organization',
+    name: company.legalName,
+    url: company.url,
+    sameAs: company.social.map((s) => s.url),
+  },
+}).replace(/</g, '\\u003c');
+
 function page({ path, title, description }, isNotFound = false) {
   const url = siteUrl + path;
   const head = [
@@ -29,6 +46,7 @@ function page({ path, title, description }, isNotFound = false) {
     siteUrl && !isNotFound ? `<link rel="canonical" href="${escape(url)}" />` : '',
     siteUrl && !isNotFound ? `<meta property="og:url" content="${escape(url)}" />` : '',
     siteUrl ? `<meta property="og:image" content="${escape(siteUrl)}/og.png" />` : '',
+    siteUrl && path === '/' ? `<script type="application/ld+json">${organization()}</script>` : '',
     `<link rel="preload" href="/static/${font}" as="font" type="font/woff2" crossorigin />`,
   ].filter(Boolean);
 
