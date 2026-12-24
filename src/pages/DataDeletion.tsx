@@ -34,7 +34,7 @@ export function DataDeletion() {
       </section>
       <section>
         <h2>Remove access in your Google account</h2>
-        <p>You can cut off our access yourself on <a href="https://security.google.com/settings/security/permissions">Google’s permissions page</a>. Subscriptions, likes and comments you made stay on YouTube, where you can undo them.</p>
+        <p>You can cut off our access yourself on <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google’s permissions page</a>. Subscriptions, likes and comments you made stay on YouTube, where you can undo them.</p>
       </section>
     </LegalPage>
   );

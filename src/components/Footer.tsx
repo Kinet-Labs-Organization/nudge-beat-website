@@ -34,12 +34,12 @@ export function Footer() {
           </nav>
           <nav aria-label="Follow Nudge Beat">
             <h2>Follow</h2>
-            {product.social.map((s) => <a key={s.label} href={s.url} rel="me">{s.label}</a>)}
+            {product.social.map((s) => <a key={s.label} href={s.url} target="_blank" rel="me noopener">{s.label}</a>)}
           </nav>
         </div>
         <div className="fine-print">
           <p>
-            © {copyrightYear} <a href={company.url}>{company.legalName}</a>. All rights reserved. Nudge Beat is a brand of {company.legalName}.
+            © {copyrightYear} <a href={company.url} target="_blank" rel="noopener">{company.legalName}</a>. All rights reserved. Nudge Beat is a brand of {company.legalName}.
           </p>
           <p>
             Nudge Beat uses YouTube API Services. It is not made, sponsored or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.

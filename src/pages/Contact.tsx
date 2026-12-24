@@ -16,9 +16,9 @@ export function Contact() {
         <div><dt>Type of business</dt><dd>{company.entityType}</dd></div>
         <div><dt>Address</dt><dd>{company.addressLines.map((l) => <span key={l}>{l}<br /></span>)}</dd></div>
         <div><dt>Privacy and grievance contact</dt><dd>{company.grievanceContact}<br /><a href={mailto('Nudge Beat privacy')}>{company.email}</a></dd></div>
-        <div><dt>Website</dt><dd><a href={company.url}>kinetlabswork.com</a></dd></div>
-        <div><dt>Nudge Beat online</dt><dd>{product.social.map((s) => <span key={s.label}><a href={s.url} rel="me">{s.label}</a><br /></span>)}</dd></div>
-        <div><dt>{company.legalName} online</dt><dd>{company.social.map((s) => <span key={s.label}><a href={s.url}>{s.label}</a><br /></span>)}</dd></div>
+        <div><dt>Website</dt><dd><a href={company.url} target="_blank" rel="noopener">kinetlabswork.com</a></dd></div>
+        <div><dt>Nudge Beat online</dt><dd>{product.social.map((s) => <span key={s.label}><a href={s.url} target="_blank" rel="me noopener">{s.label}</a><br /></span>)}</dd></div>
+        <div><dt>{company.legalName} online</dt><dd>{company.social.map((s) => <span key={s.label}><a href={s.url} target="_blank" rel="noopener">{s.label}</a><br /></span>)}</dd></div>
       </dl>
     </article>
   );

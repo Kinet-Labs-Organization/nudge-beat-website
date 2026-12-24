@@ -13,7 +13,7 @@ export function Why() {
           <li key={s.figure}>
             <strong>{s.figure}</strong>
             <p>{s.text}</p>
-            <a href={s.sourceUrl}>{s.source}</a>
+            <a href={s.sourceUrl} target="_blank" rel="noopener">{s.source}</a>
           </li>
         ))}
       </ul>

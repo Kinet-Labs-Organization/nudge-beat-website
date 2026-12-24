@@ -9,7 +9,7 @@ export function LegalPage({ title, intro, children }: { title: string; intro: Re
         <p className="intro">{intro}</p>
         <dl className="facts">
           <div><dt>Product</dt><dd>Nudge Beat</dd></div>
-          <div><dt>Provided by</dt><dd><a href={company.url}>{company.legalName}</a></dd></div>
+          <div><dt>Provided by</dt><dd><a href={company.url} target="_blank" rel="noopener">{company.legalName}</a></dd></div>
           <div><dt>Effective</dt><dd>{legalDate}</dd></div>
         </dl>
       </header>

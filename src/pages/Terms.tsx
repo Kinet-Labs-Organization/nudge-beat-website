@@ -16,7 +16,7 @@ export function Terms() {
       </section>
       <section>
         <h2>YouTube</h2>
-        <p>Nudge Beat uses YouTube API Services. By using Nudge Beat you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Nudge Beat is not made, sponsored or endorsed by YouTube or Google.</p>
+        <p>Nudge Beat uses YouTube API Services. By using Nudge Beat you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>. Nudge Beat is not made, sponsored or endorsed by YouTube or Google.</p>
         <p>YouTube limits how many actions an app can carry out in a day, and it can change or withdraw its services. When we can’t complete an action, we offer a link to the video in YouTube instead.</p>
       </section>
       <section>

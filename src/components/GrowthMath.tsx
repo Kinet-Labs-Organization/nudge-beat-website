@@ -85,9 +85,9 @@ export function GrowthMath({ onClose, inputs: v, years, niche, audience, country
       <ul>
         <li>It counts ad income only, for monetized channels with long videos. Sponsors, memberships and your own products are not included.</li>
         <li>Your current subscribers stay the same in every year.</li>
-        <li>{growth.caution} <a href={growth.cautionUrl}>{growth.cautionSource}</a></li>
-        <li>RPM ranges are reported by creators, not published by YouTube. Countries we have no figures for use a worldwide average of $2 to $4. <a href={growth.rpmUrl}>{growth.rpmSource}</a></li>
-        <li>For most channels, 8% to 14% of subscribers watching a video is healthy. Our starting value of {growth.inputs.watch.start}% is a very engaged channel. <a href={growth.watchUrl}>{growth.watchSource}</a></li>
+        <li>{growth.caution} <a href={growth.cautionUrl} target="_blank" rel="noopener">{growth.cautionSource}</a></li>
+        <li>RPM ranges are reported by creators, not published by YouTube. Countries we have no figures for use a worldwide average of $2 to $4. <a href={growth.rpmUrl} target="_blank" rel="noopener">{growth.rpmSource}</a></li>
+        <li>For most channels, 8% to 14% of subscribers watching a video is healthy. Our starting value of {growth.inputs.watch.start}% is a very engaged channel. <a href={growth.watchUrl} target="_blank" rel="noopener">{growth.watchSource}</a></li>
       </ul>
       <p className="notice">{growth.honesty.text}</p>
     </Modal>

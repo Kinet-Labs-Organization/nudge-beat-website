@@ -42,14 +42,14 @@ export function Privacy() {
       </section>
       <section>
         <h2>YouTube and Google data</h2>
-        <p>Nudge Beat uses YouTube API Services. By using it you also agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google handles your data under the <a href="https://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
+        <p>Nudge Beat uses YouTube API Services. By using it you also agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>, and Google handles your data under the <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
         <p>We ask Google for as little as each person’s use needs:</p>
         <ul>
           <li><strong>Creators:</strong> permission to view your YouTube account, so we can confirm that the channel and video are yours. We use it once and don’t keep the access key.</li>
           <li><strong>Viewers:</strong> permission to manage your YouTube account. Google offers no narrower one that covers subscribing, liking and commenting. We use it only for the button you tap. The access key is encrypted, stays on our server and is deleted when your session ends, after 30 minutes at most.</li>
         </ul>
-        <p>Our use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
-        <p>You can remove our access at any time on <a href="https://security.google.com/settings/security/permissions">Google’s permissions page</a>.</p>
+        <p>Our use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+        <p>You can remove our access at any time on <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google’s permissions page</a>.</p>
       </section>
       <section>
         <h2>Why we use it</h2>

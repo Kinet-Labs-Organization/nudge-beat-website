@@ -133,7 +133,7 @@ export function Growth({ country, onCountry }: Props) {
         </div>
         <button className="button outline" onClick={() => setShowMath(true)}>See how we calculate this</button>
       </div>
-      <p className="small-print">{growth.caution} <a href={growth.cautionUrl}>{growth.cautionSource}</a></p>
+      <p className="small-print">{growth.caution} <a href={growth.cautionUrl} target="_blank" rel="noopener">{growth.cautionSource}</a></p>
 
       {showMath && (
         <GrowthMath onClose={() => setShowMath(false)} inputs={v} years={years} niche={mine} audience={audience} country={country} plan={plan} />
