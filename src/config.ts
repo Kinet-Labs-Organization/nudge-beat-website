@@ -140,10 +140,10 @@ const people = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 5000
 
 export const growth = {
   inputs: {
-    subscribers: slider('Your subscribers', 10000, people),
+    subscribers: slider('Your subscribers', 50000, people),
     videos: slider('Videos you post a month', 8, [1, 2, 3, 4, 6, 8, 10, 12, 16, 20]),
     watch: slider('Subscribers who watch each video', 25, [2, 4, 8, 10, 14, 20, 25, 30, 40], '%'),
-    tv: slider('TV viewers a month who don’t subscribe', 10000, people),
+    tv: slider('TV viewers a month who don’t subscribe', 100000, people),
     join: slider('TV viewers who subscribe each month with Nudge Beat', 2, [0.01, 0.05, 0.1, 0.25, 0.5, 1, 1.5, 2, 3, 4, 5], '%'),
     keep: slider('Still watching a year later', 70, [30, 40, 50, 60, 70, 80, 90], '%'),
   },
