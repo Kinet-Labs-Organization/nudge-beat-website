@@ -24,6 +24,14 @@ const promises = [
   { title: 'Always a way round', text: 'Don’t want to sign in? Open the video in YouTube instead. A video’s code only ever leads to that video.' },
 ];
 
+/** Why a code helps even though YouTube can pair a phone with the TV. Keep it in step with YouTube's help pages. */
+const differences = [
+  { title: 'Everyone on the sofa, with their own account', text: 'YouTube’s phone connection works only when the phone is signed in to the same account as the TV, so a like or a subscribe goes to the TV’s account. Family, friends and guests watching together use their own accounts. With Nudge Beat, each of them scans and acts from their own.' },
+  { title: 'Works on a shared or signed-out TV', text: 'Many TVs are signed in to one family account, or to none. A Nudge Beat code doesn’t depend on whose account the TV uses.' },
+  { title: 'Nothing to pair first', text: 'No connecting the phone to the TV and no app to open. Point the camera at the code, sign in once and tap.' },
+  { title: 'Your moment, your numbers', text: 'You choose when the code appears and what it asks for, and you see how many viewers scanned and acted for each code.' },
+];
+
 /** What Nudge Beat asks Google for, and why. The same as the Privacy Policy and the /rules page. */
 const permissions = [
   { title: 'Sign-in, for everyone who signs in', text: 'Your Google account ID, name, email address and picture, so we know who you are.' },
@@ -34,6 +42,7 @@ const permissions = [
 const questions = [
   { q: 'Do viewers need to install an app?', a: 'No. The phone camera opens a web page.' },
   { q: 'Can I change a code after the video is live?', a: 'Yes. The code holds a short link that never changes, so you can change its video (another one on your own channel), its actions or its prompt, or pause it, at any time. Where it sits on screen is part of your video edit, so settle that before you export.' },
+  { q: 'How is this different from YouTube’s own phone connection?', a: 'YouTube can pair a phone with the TV, but only when both are signed in to the same account, so actions go to the TV’s account. Nudge Beat lets anyone watching act from their own Google account, whatever account the TV uses or if it uses none, and with nothing to pair first.' },
   { q: 'Which videos can I use it on?', a: 'Videos on your own YouTube channel. Nudge Beat checks this when you make or change a code, and refuses any other video or link.' },
   { q: 'Does YouTube allow this?', a: 'YouTube allows creators to ask for likes, comments and subscriptions. It does not allow rewards in return, so Nudge Beat has no points, prizes or automatic actions.' },
   { q: 'What about videos made for kids?', a: 'Comments are never offered on videos made for kids.' },
@@ -77,6 +86,17 @@ export function Home() {
             <p><Link to="/privacy">Read the Privacy Policy</Link></p>
           </div>
         </div>
+      </section>
+
+      <section id="different" className="band wrap">
+        <div className="section-head wide">
+          <h2>Why not just use YouTube’s phone connection?</h2>
+          <p>YouTube can pair a phone with the TV, but only for the account the TV is signed in to. The people watching with you usually have accounts of their own.</p>
+        </div>
+        <dl className="promises">
+          {differences.map((d) => <div key={d.title}><dt>{d.title}</dt><dd>{d.text}</dd></div>)}
+        </dl>
+        <p className="hint">As YouTube describes its phone connection for TVs in December 2026. Nudge Beat is not made, sponsored or endorsed by YouTube or Google.</p>
       </section>
 
       <section id="google" className="band wrap">
