@@ -63,6 +63,8 @@ main:focus { outline: none; }
 .text-button { border: 0; background: none; padding: 10px 4px; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
 /* Header */
+.dev-mode { padding: 8px clamp(16px, 3vw, 36px); background: #fff4e5; color: #0b1220; font-size: 0.875rem; line-height: 1.4; text-align: center; }
+.dev-mode b { color: #a8330d; font-weight: 700; }
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); }
 .bar { display: flex; align-items: center; gap: 12px; min-height: 72px; padding-inline: clamp(16px, 3vw, 36px); }
 .bar > a { text-decoration: none; }
@@ -176,7 +178,7 @@ input[type='text'], input[type='email'], textarea {
 .steps p { color: var(--soft); margin-top: 6px; }
 
 /* Viewers: a navy panel in both themes, shaped like the hero */
-.viewers { margin-inline: 12px; border-radius: 36px; background: var(--band); color: var(--ink); }
+.viewers { margin-inline: 12px; border-radius: 36px; background: var(--band); color: var(--ink); overflow-x: clip; }
 .viewers .band { max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
 .viewers h2 + .lead { margin-top: 16px; }
 .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px 40px; margin-block: 40px 28px; }

@@ -65,6 +65,8 @@ export const product = {
   siteUrl,
   /** Where "Login" and "Get started" go: Studio sign-in. Set VITE_STUDIO_URL in .env; this is the only place it is read. */
   studioUrl: (import.meta.env.VITE_STUDIO_URL ?? '') as string,
+  /** True while Studio is the development one (studio-dev): every page then shows a [DEV MODE] note. */
+  studioIsDev: /\/\/studio-dev\./.test(import.meta.env.VITE_STUDIO_URL ?? ''),
   /** What the QR codes on the home page open. */
   demoUrl: siteUrl || 'https://nudgebeat.kinetlabswork.com',
   /** Nudge Beat's own profiles. Shown in the footer and on the contact page, and listed for search engines (sameAs). */
