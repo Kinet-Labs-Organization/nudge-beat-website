@@ -16,12 +16,11 @@ type Props = {
   years: { views: number; subscribed: number }[];
   niche: { name: string; range: readonly [number, number]; rpm: number; base: number; extra: number[] };
   audience: Country;
-  country: Country;
   plan: number;
 };
 
 /** Every step behind the chart, written out with the visitor's own numbers. */
-export function GrowthMath({ onClose, inputs: v, years, niche, audience, country, plan }: Props) {
+export function GrowthMath({ onClose, inputs: v, years, niche, audience, plan }: Props) {
   const nicheMid = (niche.range[0] + niche.range[1]) / 2;
   const countryMid = (audience.rpm[0] + audience.rpm[1]) / 2;
   const usual = growth.nicheTableCountryRpm;
@@ -76,8 +75,8 @@ export function GrowthMath({ onClose, inputs: v, years, niche, audience, country
           </table>
         </li>
         <li>
-          <h3>Compared with the plan</h3>
-          <p>The yearly plan for your country ({country.name}) costs {usd(plan)}, so three years cost {usd(plan * 3)}.</p>
+          <h3>Compared with Pro</h3>
+          <p>Pro billed yearly costs {usd(plan)} a year, the same in every country, so three years cost {usd(plan * 3)}.</p>
           <p className="sum">{usd(total)} extra − {usd(plan * 3)} = <b>{total >= plan * 3 ? `${usd(total - plan * 3)} more after three years` : `${usd(plan * 3 - total)} short after three years`}</b></p>
         </li>
       </ol>

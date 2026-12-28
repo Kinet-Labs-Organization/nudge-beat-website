@@ -1,17 +1,17 @@
 // Everything you are likely to change lives in this file:
-// company details, brand line, links, pricing and the free access email.
+// company details, legal values, brand line, links and pricing.
 
 // ---------- Company (shown on the legal and contact pages, and in the copyright line) ----------
 export const company = {
   legalName: 'Kinet Labs Work',
   brandName: 'Kinet Labs',
-  entityType: 'Sole proprietorship',
+  entityType: 'A sole proprietorship operating as Kinet Labs',
   url: 'https://www.kinetlabswork.com/',
   addressLines: [
     'Kinet Labs Work Building',
     'Plot No. 141/1, Ramkrishna Road',
     'North 24 Parganas, Dum Dum',
-    'Kolkata, 700 079',
+    'Kolkata 700 079',
     'West Bengal, India',
   ],
   courts: 'Kolkata, West Bengal, India',
@@ -30,8 +30,31 @@ export const company = {
 
 export const copyrightYear = 2026;
 
-/** Shown on every legal page. Change it whenever you change the wording of one. */
-export const legalDate = '22 December 2026';
+// ---------- Legal: the same values as the app (packages/shared/src/legal.ts in the app repo) ----------
+// The app's Privacy Policy and Terms are the master text. Change them in the app first,
+// then copy the words to src/pages/Privacy.tsx and Terms.tsx, and these values here, with the new date.
+export const legal = {
+  operator: 'Kinet Labs Work',
+  operatorType: 'a sole proprietorship operating as Kinet Labs',
+  operatorWebsite: 'https://www.kinetlabswork.com',
+  address:
+    'Kinet Labs Work Building, Plot No. 141/1, Ramkrishna Road, North 24 Parganas, Dum Dum, Kolkata 700 079, West Bengal, India',
+  contactEmail: 'team@kinetlabswork.com',
+  country: 'India',
+  /** YYYY-MM-DD. Shown as "Effective 28 December 2026" on every legal page. */
+  effectiveDate: '2026-12-28',
+  /** Everyone who signs in, creators and viewers, must be this old (no parental-consent exception). */
+  minimumAge: 18,
+  youtubeTermsUrl: 'https://www.youtube.com/t/terms',
+  googlePrivacyUrl: 'https://policies.google.com/privacy',
+  googleUserDataPolicyUrl: 'https://developers.google.com/terms/api-services-user-data-policy',
+  googlePermissionsUrl: 'https://security.google.com/settings/security/permissions',
+} as const;
+
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const [year, month, day] = legal.effectiveDate.split('-').map(Number);
+/** "28 December 2026" */
+export const legalDate = `${day} ${months[month - 1]} ${year}`;
 
 // ---------- Product ----------
 const siteUrl: string = import.meta.env.VITE_SITE_URL ?? '';
@@ -40,7 +63,7 @@ export const product = {
   name: 'Nudge Beat',
   tagline: 'Let TV viewers subscribe from their phone.',
   siteUrl,
-  /** Where Login goes. While it is empty, Login explains that the Studio isn't open yet. */
+  /** Where "Login" and "Get started" go: Studio sign-in. Set VITE_STUDIO_URL in .env; this is the only place it is read. */
   studioUrl: (import.meta.env.VITE_STUDIO_URL ?? '') as string,
   /** What the QR codes on the home page open. */
   demoUrl: siteUrl || 'https://nudgebeat.kinetlabswork.com',
@@ -52,32 +75,36 @@ export const product = {
   ],
 };
 
-// ---------- Pricing ----------
+// ---------- Pricing: one plan, Pro, the same price everywhere (the app's plan config) ----------
 export const pricing = {
   currency: 'USD',
   symbol: '$',
-  /** Both plans have the same features. The country list below says who gets which price. */
-  plans: {
-    standard: { monthly: 12, yearly: 120 },
-    regional: { monthly: 3, yearly: 30 },
-  },
-  taxNote: 'Your billing country sets the price. Tax may be added at checkout.',
+  /** Pro, billed three ways. Keep these equal to the products in Dodo Payments. */
+  periods: [
+    { key: 'month', label: 'Monthly', price: 10, per: 'month', months: 1 },
+    { key: 'six_months', label: 'Every 6 months', price: 45, per: '6 months', months: 6 },
+    { key: 'year', label: 'Yearly', price: 72, per: 'year', months: 12 },
+  ],
+  taxNote: 'Prices in USD. Tax is added at checkout where it applies.',
+  trialNote: 'No free trial. You can make and preview codes as drafts for free; they work for viewers while you have Pro.',
+  merchantNote: 'Dodo Payments sells Pro as merchant of record and processes the payment.',
+  /** Only what the app does today. */
   includes: [
-    'Unlimited active QR codes',
-    'Export as PNG, SVG or transparent overlay',
-    'Change or pause what a code offers at any time',
-    'Scans, sign-ins and actions for every code',
-    'Your own branding on the viewer page',
-    'CSV export of your numbers',
-    'Personal page, short links and QR codes for any link',
+    'As many live QR codes as you need, for videos on your own channel',
+    'Pick Subscribe, Like and Comment for each code',
+    'Change the video, the actions or the prompt, or pause a code, without a new code',
+    'Download as PNG (1024 or 2048 px) or SVG',
+    'Scans, sign-ins and actions counted for each code',
   ],
 } as const;
 
-// ---------- Countries: price and RPM ----------
+/** The yearly price, used by the TV viewers calculator. */
+export const yearlyPrice = pricing.periods[2].price;
+
+// ---------- Countries: RPM by where the viewers are (used only by the TV viewers calculator) ----------
 export type Country = {
   name: string;
   region: string;
-  plan: keyof typeof pricing.plans;
   /** Typical RPM in US dollars per 1,000 views on long videos, by where the viewers are. */
   rpm: [low: number, high: number];
   /** Two-letter country code, used to suggest the visitor's own country. */
@@ -85,25 +112,21 @@ export type Country = {
 };
 
 export const countries: Country[] = [
-  { name: 'Canada', region: 'Americas', plan: 'standard', rpm: [3, 8], code: 'CA' },
-  { name: 'United States', region: 'Americas', plan: 'standard', rpm: [3, 11], code: 'US' },
-  { name: 'Egypt', region: 'Africa', plan: 'regional', rpm: [0.4, 1.4], code: 'EG' },
-  { name: 'Nigeria', region: 'Africa', plan: 'regional', rpm: [0.3, 1.2], code: 'NG' },
-  { name: 'South Africa', region: 'Africa', plan: 'regional', rpm: [0.8, 2.2], code: 'ZA' },
-  { name: 'Australia', region: 'Asia and Pacific', plan: 'standard', rpm: [4, 9], code: 'AU' },
-  { name: 'India', region: 'Asia and Pacific', plan: 'regional', rpm: [0.5, 2], code: 'IN' },
-  { name: 'Pakistan', region: 'Asia and Pacific', plan: 'regional', rpm: [0.2, 1.5], code: 'PK' },
-  { name: 'Philippines', region: 'Asia and Pacific', plan: 'regional', rpm: [0.4, 1.5], code: 'PH' },
-  { name: 'Germany', region: 'Europe', plan: 'standard', rpm: [2, 5], code: 'DE' },
-  { name: 'Norway', region: 'Europe', plan: 'standard', rpm: [3, 7], code: 'NO' },
-  { name: 'United Kingdom', region: 'Europe', plan: 'standard', rpm: [3, 8], code: 'GB' },
+  { name: 'Canada', region: 'Americas', rpm: [3, 8], code: 'CA' },
+  { name: 'United States', region: 'Americas', rpm: [3, 11], code: 'US' },
+  { name: 'Egypt', region: 'Africa', rpm: [0.4, 1.4], code: 'EG' },
+  { name: 'Nigeria', region: 'Africa', rpm: [0.3, 1.2], code: 'NG' },
+  { name: 'South Africa', region: 'Africa', rpm: [0.8, 2.2], code: 'ZA' },
+  { name: 'Australia', region: 'Asia and Pacific', rpm: [4, 9], code: 'AU' },
+  { name: 'India', region: 'Asia and Pacific', rpm: [0.5, 2], code: 'IN' },
+  { name: 'Pakistan', region: 'Asia and Pacific', rpm: [0.2, 1.5], code: 'PK' },
+  { name: 'Philippines', region: 'Asia and Pacific', rpm: [0.4, 1.5], code: 'PH' },
+  { name: 'Germany', region: 'Europe', rpm: [2, 5], code: 'DE' },
+  { name: 'Norway', region: 'Europe', rpm: [3, 7], code: 'NO' },
+  { name: 'United Kingdom', region: 'Europe', rpm: [3, 8], code: 'GB' },
   // A general worldwide average, for everyone not listed above.
-  { name: 'Another country', region: 'Elsewhere', plan: 'standard', rpm: [2, 4], code: '' },
+  { name: 'Another country', region: 'Elsewhere', rpm: [2, 4], code: '' },
 ];
-
-const names = countries.filter((c) => c.plan === 'regional').map((c) => (c.name === 'Philippines' ? 'the Philippines' : c.name));
-/** For sentences: "Egypt, Nigeria, ... and the Philippines" */
-export const regionalCountries = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
 // ---------- Why it matters: check the sources again before you change a figure ----------
 export const why = {
@@ -173,37 +196,9 @@ export const growth = {
   watchSource: 'Views: YT Shark',
   watchUrl: 'https://ytshark.com/youtube-views-to-subscriber-ratio/',
   caution:
-    'An example, not a forecast. How many TV viewers subscribe is our assumption, and nobody can promise it. QR codes in TV ads get far less than 1 scan per 1,000 views, so measure yours with free access first.',
+    'An example, not a forecast. How many TV viewers subscribe is our assumption, and nobody can promise it. QR codes in TV ads get far less than 1 scan per 1,000 views, so measure yours once your first code is live.',
   cautionSource: 'EMARKETER, 2025',
   cautionUrl: 'https://www.emarketer.com/content/industry-kpis--ctv-qr-code-scan-rates-fell-sharply-q4-2025',
-};
-
-// ---------- Beyond YouTube ----------
-export const beyond = [
-  { title: 'Personal page', text: 'One web page with your photo, your links and your latest work. Put it in every bio.' },
-  { title: 'Short links', text: 'Turn a long address into one people can remember, and see how often it is opened.' },
-  { title: 'QR codes for anything', text: 'Menus, posters, packaging, business cards, events. Change where the code leads without printing it again.' },
-] as const;
-
-// ---------- Free access email ----------
-export const access = {
-  buttonLabel: 'Request free access',
-  sendLabel: 'Send the email to get my free access code',
-  to: company.email,
-  subject: 'Nudge Beat free access request',
-  notice:
-    'Please don’t change the text of the email. Our AI system reads it and creates your access code from what it says.',
-  body: (email: string) =>
-    [
-      'Hello Nudge Beat team,',
-      '',
-      'Please send me a free access code for Nudge Beat.',
-      '',
-      `Send the code to: ${email}`,
-      'Request type: FREE-ACCESS',
-      '',
-      'Thank you.',
-    ].join('\n'),
 };
 
 // ---------- Helpers ----------
@@ -211,5 +206,3 @@ export const mailto = (subject: string, body = '', to: string = company.email) =
   `mailto:${to}?subject=${encodeURIComponent(subject)}` +
   (body ? `&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}` : '');
 
-export const gmailCompose = (to: string, subject: string, body: string) =>
-  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

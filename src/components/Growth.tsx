@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { growth, pricing } from '../config';
+import { growth, pricing, yearlyPrice } from '../config';
 import type { Country } from '../config';
+import { useVisitorCountry } from '../country';
 import { CountrySelect } from './CountrySelect';
 import { GrowthMath } from './GrowthMath';
 
@@ -33,17 +34,16 @@ function fromTv(newPerMonth: number, viewsEach: number, keep: number) {
   return years;
 }
 
-type Props = { country: Country; onCountry: (c: Country) => void };
-
 /** What current subscribers earn a creator in each niche, and what TV viewers would add on top. */
-export function Growth({ country, onCountry }: Props) {
+export function Growth() {
+  const visitor = useVisitorCountry();
   const [v, setV] = useState(() => Object.fromEntries(keys.map((k) => [k, growth.inputs[k].start])) as Record<Key, number>);
   const [viewersIn, setViewersIn] = useState<Country | null>(null);
   const [stage, setStage] = useState(3);
   const [showMath, setShowMath] = useState(false);
   const [picked, setPicked] = useState<string>(growth.startNiche);
 
-  const audience = viewersIn ?? country;
+  const audience = viewersIn ?? visitor;
   const viewsEach = (v.videos * v.watch) / 100;
   const baseViews = v.subscribers * viewsEach * 12;
   const years = fromTv((v.tv * v.join) / 100, viewsEach, v.keep);
@@ -54,7 +54,7 @@ export function Growth({ country, onCountry }: Props) {
   });
   const widest = Math.max(...rows.map((r) => r.base + r.extra[3]));
   const mine = rows.find((r) => r.name === picked) ?? rows[0];
-  const plan = pricing.plans[country.plan].yearly;
+  const plan = yearlyPrice;
 
   return (
     <section id="growth" className="band wrap">
@@ -85,7 +85,6 @@ export function Growth({ country, onCountry }: Props) {
 
         <div className="future">
           <div className="places">
-            <CountrySelect id="grow-country" label="You are in" value={country} onChange={onCountry} />
             <CountrySelect id="grow-viewers" label="Most of your viewers are in" value={audience} onChange={setViewersIn} />
           </div>
 
@@ -120,7 +119,7 @@ export function Growth({ country, onCountry }: Props) {
             <p><strong>{mine.name}</strong>, at about {pricing.symbol}{mine.rpm.toFixed(2)} per 1,000 views</p>
             <dl>
               {[1, 2, 3].map((y) => <div key={y}><dt>Extra in year {y}</dt><dd>{money(mine.extra[y])}</dd></div>)}
-              <div><dt>Plan, each year</dt><dd>{money(plan)}</dd></div>
+              <div><dt>Pro, each year</dt><dd>{money(plan)}</dd></div>
             </dl>
           </div>
         </div>
@@ -136,7 +135,7 @@ export function Growth({ country, onCountry }: Props) {
       <p className="small-print">{growth.caution} <a href={growth.cautionUrl} target="_blank" rel="noopener">{growth.cautionSource}</a></p>
 
       {showMath && (
-        <GrowthMath onClose={() => setShowMath(false)} inputs={v} years={years} niche={mine} audience={audience} country={country} plan={plan} />
+        <GrowthMath onClose={() => setShowMath(false)} inputs={v} years={years} niche={mine} audience={audience} plan={plan} />
       )}
     </section>
   );

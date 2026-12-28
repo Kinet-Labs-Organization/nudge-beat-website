@@ -1,16 +1,13 @@
 import type { CSSProperties, PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
-import { access, product } from '../config';
-import { useDialogs } from './Dialogs';
+import { product } from '../config';
 import { Scene } from './Scene';
 
 const headline = 'Let people watching on a TV subscribe from their phone';
 
 /** The first screen is the TV: a rounded screen, open at one corner, with the prompt card in the gap. Same idea as the logo. */
 export function Hero() {
-  const { openAccess, login } = useDialogs();
-
   const drift = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== 'mouse') return;
     const box = e.currentTarget.getBoundingClientRect();
@@ -29,8 +26,8 @@ export function Hero() {
         </h1>
         <p>Put a QR code in your YouTube video. Viewers scan it from the sofa, then subscribe, like or comment.</p>
         <div className="actions">
-          <button className="button" onClick={openAccess}>{access.buttonLabel}</button>
-          <button className="button outline" onClick={login}>Login</button>
+          <a className="button" href={product.studioUrl}>Get started</a>
+          <a className="button outline" href={product.studioUrl}>Login</a>
         </div>
       </div>
       <div className="now-playing" aria-hidden="true">

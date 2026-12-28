@@ -21,27 +21,22 @@ Needs Node 22.12 or newer.
 |---|---|
 | Company name, address, email, phone, Kinet Labs social links | `company` in `src/config.ts` |
 | Nudge Beat social links (footer, contact page and the search-engine profile list) | `social` in `product` in `src/config.ts` |
-| Prices and what the plan includes | `pricing` in `src/config.ts` |
-| Which country gets which price, and its RPM | `countries` in `src/config.ts` |
-| Free access button, email text and notice | `access` in `src/config.ts` |
-| TV figures and their sources, the TV viewers calculator and RPM by niche, personal page text | `why`, `growth` and `beyond` in `src/config.ts` |
-| Site address and Studio address | `.env` (public values only) |
+| Pro prices and what Pro includes (keep equal to the app's plan config and Dodo Payments) | `pricing` in `src/config.ts` |
+| RPM by where the viewers are (calculator only) | `countries` in `src/config.ts` |
+| TV figures and their sources, the TV viewers calculator and RPM by niche | `why` and `growth` in `src/config.ts` |
+| Site address, and the Studio sign-in address that "Login" and "Get started" open | `.env` (public values only) |
 | Home page words | `src/pages/Home.tsx` |
 | Page titles and descriptions (search results, link previews, sitemap) | `src/routes.ts` |
 | A new page | `src/routes.ts` and a `<Route>` in `src/App.tsx` |
 | Security headers and caching | `vercel.json` |
 | Legal pages | `src/pages/Privacy.tsx`, `Terms.tsx`, `Refunds.tsx`, `Cookies.tsx`, `DataDeletion.tsx` |
-| Date on the legal pages | `legalDate` in `src/config.ts` |
+| Google and YouTube rules page for reviewers (`/rules`) | `src/pages/Rules.tsx` |
+| Company values, minimum age, Google links and the effective date on the legal pages | `legal` in `src/config.ts` |
 | Colors and layout | `src/styles.css` |
 
-While `VITE_STUDIO_URL` is empty, Login shows a short "opens soon" message. Fill it in and Login goes straight to the Studio.
+The app is the master text. The Privacy Policy and Terms of Service publish the app's words exactly (`frontend/viewer/src/features/legal/` in the app repo), with the values from its `packages/shared/src/legal.ts` in `legal`. Change the app first, then copy the words here with the new date. The cookies, refunds, data deletion and `/rules` pages, the home page and the FAQ must say the same.
 
-The free access button only prepares an email. The visitor sends it from their own email app to `access.to`.
-The pop-up says an AI system reads that email and creates the code, so that system must be running on that inbox before launch.
-It can match on the subject and on the lines "Send the code to:" and "Request type: FREE-ACCESS".
-Send the code only to the address the email came from, or check that the two match, so nobody can request codes for someone else.
-
-The page suggests the visitor's own country from the browser's time zone. Countries without a row in `countries` get the standard price and a worldwide average RPM. That is only a convenience: the checkout must set the price from the billing country.
+The calculator suggests where the visitor's viewers are from the browser's time zone. Countries without a row in `countries` get a worldwide average RPM. Prices do not depend on the country.
 
 ## Put it online
 
@@ -63,8 +58,9 @@ The privacy and deletion pages describe how the app will behave. Before launch, 
 2. Comment text is never stored or logged.
 3. Individual scan records are deleted after 90 days.
 4. Stored channel and video details are refreshed or deleted at least every 30 days.
-5. YouTube data is deleted within 7 days of a request, and everything else within 30 days.
+5. A creator who deletes their account in Studio is removed at once; a viewer who writes in is deleted within 7 days.
 6. IP addresses are not stored by the app.
+7. Database backups are kept up to 8 days.
 
-Points 4 and 5 come from the YouTube API Services Developer Policies.
+Point 4 comes from the YouTube API Services Developer Policies.
 Have a lawyer read the legal pages before launch.

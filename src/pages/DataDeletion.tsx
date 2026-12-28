@@ -1,41 +1,37 @@
-import { LegalPage } from '../components/LegalPage';
-import { company, mailto } from '../config';
+import { A, Bullets, LegalPage, Section } from '../components/LegalPage';
+import { legal, mailto } from '../config';
 
 export function DataDeletion() {
   return (
-    <LegalPage title="Delete your data" intro={`You can ask ${company.legalName} to delete your Nudge Beat account and data at any time, whether you are a creator or a viewer.`}>
-      <section>
-        <h2>How to ask</h2>
-        <ol>
-          <li>Write to <a href={mailto('Delete my data')}>{company.email}</a> with the subject “Delete my data”.</li>
-          <li>Send it from the Google account email you used with Nudge Beat, and mention Nudge Beat in the message.</li>
-          <li>We check that the account is yours, delete the data and tell you when it is done.</li>
-        </ol>
-      </section>
-      <section>
-        <h2>How long it takes</h2>
-        <ul>
-          <li>Data that came from YouTube, such as your channel details: within 7 days of your request.</li>
-          <li>Everything else: within 30 days.</li>
-        </ul>
-      </section>
-      <section>
-        <h2>What is deleted</h2>
-        <ul>
-          <li>Your name, email address and profile picture.</li>
-          <li>Your linked channel, personal page, short links, QR codes and their statistics, if you are a creator.</li>
-          <li>The record of which buttons you used, if you are a viewer.</li>
-        </ul>
-        <p>Codes already placed in your videos stay visible in those videos, but they will stop opening a Nudge Beat page.</p>
-      </section>
-      <section>
-        <h2>What we may keep</h2>
-        <p>Records the law requires, such as invoices and tax records, and information needed to prevent fraud or settle a dispute. We delete these when the required period ends.</p>
-      </section>
-      <section>
-        <h2>Remove access in your Google account</h2>
-        <p>You can cut off our access yourself on <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google’s permissions page</a>. Subscriptions, likes and comments you made stay on YouTube, where you can undo them.</p>
-      </section>
+    <LegalPage title="Delete your data" intro="Creators delete their own account in Nudge Beat Studio. Viewers write to us. These are the same steps as in our Privacy Policy.">
+      <Section title="Creators">
+        <p>Delete your account in Nudge Beat Studio under Account. You will be asked to sign in again first. Then, at once:</p>
+        <Bullets
+          items={[
+            'Your email, name and picture are removed.',
+            'Your sessions end.',
+            'Any Google token we hold is revoked at Google.',
+            'Your codes stop offering actions. A scan opens a page that says “This creator no longer uses Nudge Beat”, with an “Open in YouTube” button.',
+            'A renewing plan is stopped.',
+          ]}
+        />
+        <p>Counts that identify no one are kept.</p>
+      </Section>
+      <Section title="Viewers">
+        <p>Write to <a href={mailto('Delete my Nudge Beat data')}>{legal.contactEmail}</a> from the Google account email you used with Nudge Beat. We delete your account within 7 days.</p>
+      </Section>
+      <Section title="What we may keep">
+        <Bullets
+          items={[
+            'Billing records: as long as the law requires.',
+            'Backup copies of our database: up to 8 days, then deleted. A restore from a backup does not bring back an account you deleted.',
+          ]}
+        />
+      </Section>
+      <Section title="Remove access in your Google account">
+        <p>Remove our access to your Google account at any time on <A href={legal.googlePermissionsUrl}>Google’s permissions page</A>. We can then no longer act for you. To remove the data we hold as well, delete your account or write to us.</p>
+        <p>Deleting your data here does not change what is on YouTube, such as a subscription, a like or a comment. Change those on YouTube.</p>
+      </Section>
     </LegalPage>
   );
 }

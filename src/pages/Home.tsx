@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { access, pricing, regionalCountries } from '../config';
-import type { Country } from '../config';
-import { useVisitorCountry } from '../country';
-import { Beyond } from '../components/Beyond';
+import { legal, pricing } from '../config';
 import { Growth } from '../components/Growth';
 import { Hero } from '../components/Hero';
 import { PhoneDemo } from '../components/PhoneDemo';
@@ -12,9 +9,11 @@ import { PromptEditor, actionNames } from '../components/PromptEditor';
 import type { Action } from '../components/PromptEditor';
 import { Why } from '../components/Why';
 
+const [month, sixMonths, year] = pricing.periods;
+
 const steps = [
-  { title: 'Link your channel', text: 'Sign in with Google and paste the address of a video you own.' },
-  { title: 'Add the code to your edit', text: 'Export the QR code as a PNG, an SVG or a transparent overlay. Place it for a few seconds in your usual video editor.' },
+  { title: 'Link your channel', text: 'Sign in to Studio with Google and paste the address of a video on your own channel.' },
+  { title: 'Add the code to your edit', text: 'Download your QR code as PNG (1024 or 2048 px) or SVG. Place it for a few seconds in your usual video editor.' },
   { title: 'See what got used', text: 'Scans, sign-ins and actions are counted for each code, so you can compare one video with another.' },
 ];
 
@@ -25,25 +24,32 @@ const promises = [
   { title: 'Always a way round', text: 'Don’t want to sign in? Open the video in YouTube instead. A video’s code only ever leads to that video.' },
 ];
 
+/** What Nudge Beat asks Google for, and why. The same as the Privacy Policy and the /rules page. */
+const permissions = [
+  { title: 'Sign-in, for everyone who signs in', text: 'Your Google account ID, name, email address and picture, so we know who you are.' },
+  { title: '“View your YouTube account”, for creators', text: 'Used once, when you sign in, to read your own channel, so we can check that each video you make a code for is on that channel. We keep no Google token for creators.' },
+  { title: '“Manage your YouTube account”, for viewers', text: 'Used only to show whether you already subscribe or like, and to do the action you tap. The token is encrypted and kept for 30 minutes at most.' },
+];
+
 const questions = [
   { q: 'Do viewers need to install an app?', a: 'No. The phone camera opens a web page.' },
-  { q: 'Can I change a code after the video is live?', a: 'Yes, in part. The code holds a short link, so you can change what the phone page offers, or pause it, at any time. The text and position on screen are part of the video itself, so settle those before you export.' },
-  { q: 'Which videos can I use it on?', a: 'The subscribe, like and comment page works with YouTube videos on your own channel. Your separate QR codes and short links can open any page you have the right to share.' },
+  { q: 'Can I change a code after the video is live?', a: 'Yes. The code holds a short link that never changes, so you can change its video (another one on your own channel), its actions or its prompt, or pause it, at any time. Where it sits on screen is part of your video edit, so settle that before you export.' },
+  { q: 'Which videos can I use it on?', a: 'Videos on your own YouTube channel. Nudge Beat checks this when you make or change a code, and refuses any other video or link.' },
   { q: 'Does YouTube allow this?', a: 'YouTube allows creators to ask for likes, comments and subscriptions. It does not allow rewards in return, so Nudge Beat has no points, prizes or automatic actions.' },
-  { q: 'What about videos made for kids?', a: 'YouTube turns comments off on those, so the comment button is hidden.' },
+  { q: 'What about videos made for kids?', a: 'Comments are never offered on videos made for kids.' },
+  { q: 'Who can sign in?', a: `Everyone who signs in, creators and viewers, must be ${legal.minimumAge} or older. Anyone can open the video on YouTube from our page without signing in.` },
   {
     q: 'What does it cost?',
-    a: `${pricing.symbol}${pricing.plans.standard.monthly} ${pricing.currency} per month, or ${pricing.symbol}${pricing.plans.standard.yearly} per year, for creators. In ${regionalCountries} it is ${pricing.symbol}${pricing.plans.regional.monthly} per month or ${pricing.symbol}${pricing.plans.regional.yearly} per year, with the same features. Viewers never pay.`,
+    a: `Pro costs ${pricing.symbol}${month.price} a month, ${pricing.symbol}${sixMonths.price} every 6 months or ${pricing.symbol}${year.price} a year, in ${pricing.currency}, the same in every country. Tax is added at checkout where it applies. Viewers never pay.`,
   },
-  { q: 'How do I get a free access code?', a: `Press “${access.buttonLabel}”, enter your email address and send the email we prepare for you. Leave its text as it is, because our system reads it to create your code.` },
-  { q: 'Is there an iPhone or Android app?', a: 'Nudge Beat runs on the web first. iOS and Android apps for creators are planned.' },
+  { q: 'Is there a free trial?', a: 'No. You can make and preview codes as drafts for free. They work for viewers while you have Pro.' },
+  { q: 'Can I get a refund?', a: 'You can stop the renewal at any time, and Pro keeps working until the end of the period you paid for. The rest of a period is not refunded, except where the law requires it.' },
+  { q: 'Is there an iPhone or Android app?', a: 'Studio runs on the web. Apps in the App Store and Google Play are planned.' },
 ];
 
 export function Home() {
   const [actions, setActions] = useState<Action[]>([...actionNames]);
-  const visitor = useVisitorCountry();
-  const [picked, setCountry] = useState<Country | null>(null);
-  const country = picked ?? visitor;
+  const [prompt, setPrompt] = useState('Enjoyed the video? Say so from here.');
   return (
     <>
       <Hero />
@@ -51,9 +57,9 @@ export function Home() {
       <section id="editor" className="band wrap">
         <div className="section-head">
           <h2>Make the Nudge fit your video</h2>
-          <p>Drag the card to a corner, change the words, pick the actions.</p>
+          <p>Pick the corner where the code will sit, write the prompt viewers see on their phone, and choose the actions.</p>
         </div>
-        <PromptEditor actions={actions} onActions={setActions} />
+        <PromptEditor actions={actions} onActions={setActions} prompt={prompt} onPrompt={setPrompt} />
         <ol className="steps">
           {steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}
         </ol>
@@ -61,22 +67,35 @@ export function Home() {
 
       <section id="viewers" className="viewers">
         <div className="band">
-          <PhoneDemo actions={actions} />
+          <PhoneDemo actions={actions} prompt={prompt} />
           <div>
             <h2>What viewers get after the scan</h2>
             <p className="lead">The channel and the video first, then only the buttons you chose.</p>
             <dl className="promises">
               {promises.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>)}
             </dl>
-            <p><Link to="/privacy">Read the privacy policy</Link></p>
+            <p><Link to="/privacy">Read the Privacy Policy</Link></p>
           </div>
         </div>
       </section>
 
+      <section id="google" className="band wrap">
+        <div className="section-head wide">
+          <h2>What Nudge Beat asks Google for, and why</h2>
+          <p>Nudge Beat uses YouTube API Services. Signing in with Google lets viewers act on YouTube from their phone and lets creators prove a video is theirs. Everyone who signs in must be {legal.minimumAge} or older.</p>
+        </div>
+        <dl className="promises">
+          {permissions.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>)}
+        </dl>
+        <p>
+          We never sell data or use it for advertising. Read our <Link to="/privacy">Privacy Policy</Link> and{' '}
+          <Link to="/rules">how Nudge Beat follows Google and YouTube rules</Link>.
+        </p>
+      </section>
+
       <Why />
-      <Growth country={country} onCountry={setCountry} />
-      <Beyond />
-      <Pricing country={country} onCountry={setCountry} />
+      <Growth />
+      <Pricing />
 
       <section id="questions" className="wrap questions">
         <h2>Questions</h2>

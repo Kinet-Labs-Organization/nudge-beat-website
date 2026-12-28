@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { DialogProvider } from './components/Dialogs';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
@@ -10,6 +9,7 @@ import { Refunds } from './pages/Refunds';
 import { Cookies } from './pages/Cookies';
 import { DataDeletion } from './pages/DataDeletion';
 import { Contact } from './pages/Contact';
+import { Rules } from './pages/Rules';
 import { NotFound } from './pages/NotFound';
 import { usePageMeta } from './usePageMeta';
 
@@ -27,7 +27,7 @@ function ScrollManager() {
 
 export function App() {
   return (
-    <DialogProvider>
+    <>
       <a className="skip" href="#main">Skip to content</a>
       <ScrollManager />
       <Header />
@@ -40,10 +40,11 @@ export function App() {
           <Route path="/cookies" element={<Cookies />} />
           <Route path="/data-deletion" element={<DataDeletion />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/rules" element={<Rules />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-    </DialogProvider>
+    </>
   );
 }

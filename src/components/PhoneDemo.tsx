@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { PointerEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { legal } from '../config';
 import { prefersLessMotion } from '../motion';
 import type { Action } from './PromptEditor';
 import { Scene } from './Scene';
@@ -21,7 +23,7 @@ const settle = (e: PointerEvent<HTMLDivElement>) => {
 };
 
 /** A working sketch of the viewer page. It shows the actions picked in the editor and sends nothing. */
-export function PhoneDemo({ actions }: { actions: Action[] }) {
+export function PhoneDemo({ actions, prompt }: { actions: Action[]; prompt: string }) {
   const [signedIn, setSignedIn] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   const [liked, setLiked] = useState(false);
@@ -44,8 +46,13 @@ export function PhoneDemo({ actions }: { actions: Action[] }) {
             <p>This code opens the video in YouTube. Pick an action in the editor to see buttons here.</p>
           ) : !signedIn ? (
             <>
-              <p>Liked the video? Say so from here. Nothing is posted until you tap.</p>
+              {prompt.trim() && <p className="phone-prompt">{prompt.trim()}</p>}
+              <p>Nothing is posted until you tap.</p>
               <button className="button full" onClick={() => setSignedIn(true)}>Sign in with Google</button>
+              <p className="phone-note">
+                By continuing you confirm you are {legal.minimumAge} or older and agree to our <Link to="/terms">Terms</Link> and{' '}
+                <Link to="/privacy">Privacy Policy</Link>, and to the <a href={legal.youtubeTermsUrl} target="_blank" rel="noopener">YouTube Terms of Service</a>.
+              </p>
               <p className="phone-note">On the real page you can also skip this and open the video in YouTube.</p>
             </>
           ) : (

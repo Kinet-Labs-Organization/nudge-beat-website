@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
-import { access } from '../config';
-import { useDialogs } from './Dialogs';
+import { product } from '../config';
 import { Logo } from './Logo';
 
 export function Header() {
-  const { openAccess, login } = useDialogs();
   return (
     <header className="site-header">
       <div className="bar">
@@ -16,8 +14,8 @@ export function Header() {
           <Link to="/#pricing">Pricing</Link>
           <Link to="/#questions">Questions</Link>
         </nav>
-        <button className="text-button" onClick={login}>Login</button>
-        <button className="button small" onClick={openAccess}>{access.buttonLabel}</button>
+        <a className="text-button" href={product.studioUrl}>Login</a>
+        <a className="button small" href={product.studioUrl}>Get started</a>
       </div>
     </header>
   );

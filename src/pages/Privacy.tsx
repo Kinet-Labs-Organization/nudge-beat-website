@@ -1,100 +1,167 @@
-import { Link } from 'react-router-dom';
-import { LegalPage } from '../components/LegalPage';
-import { company, mailto } from '../config';
+import { A, Bullets, LegalPage, Section } from '../components/LegalPage';
+import { legal, product } from '../config';
 
+/**
+ * The app's Privacy Policy, word for word (frontend/viewer/src/features/legal/privacy-screen.tsx
+ * in the app repo, the master text). Change the app first, then copy the words here with the new date.
+ */
 export function Privacy() {
+  const name = product.name;
   return (
     <LegalPage
-      title="Privacy policy"
-      intro={`This policy covers the Nudge Beat website, the Studio for creators and the page viewers open by scanning a code. ${company.legalName} decides how your data is used and is responsible for it.`}
+      title="Privacy Policy"
+      contact={false}
+      intro={
+        <>
+          <p>
+            {name} is a brand of <A href={legal.operatorWebsite}>{legal.operator}</A>,{' '}
+            {legal.operatorType} (&quot;we&quot;). {name} Studio lets YouTube creators make QR codes for
+            their videos. A viewer who scans one opens a page on which they can subscribe, like or
+            comment on YouTube. This policy explains what we collect, why, how long we keep it and the
+            choices you have.
+          </p>
+          <p>
+            {name} uses YouTube API Services. By using {name} you also agree to the{' '}
+            <A href={legal.youtubeTermsUrl}>YouTube Terms of Service</A>. How Google handles
+            your data is explained in the{' '}
+            <A href={legal.googlePrivacyUrl}>Google Privacy Policy</A>.
+          </p>
+        </>
+      }
     >
-      <section>
-        <h2>In short</h2>
-        <ul>
-          <li>We act on YouTube only when you tap a button, and only for that action.</li>
-          <li>We don’t keep the text of your comments.</li>
-          <li>We don’t sell personal data or use it for advertising.</li>
-          <li>You can <Link to="/data-deletion">ask us to delete your data</Link> at any time.</li>
-        </ul>
-      </section>
-      <section>
-        <h2>What we collect</h2>
-        <h3>Creators</h3>
-        <ul>
-          <li>From your Google account: account ID, name, email address and profile picture.</li>
-          <li>From YouTube, read only: your channel’s ID, name and picture, and the title, thumbnail and settings of videos you add.</li>
-          <li>What you make in the Studio: QR codes, short links, on-screen text and settings.</li>
-          <li>What you put on your personal page. That page is public, so anyone can see it.</li>
-          <li>If you pay: your plan, payment status and invoice records. The payment provider takes your card or bank details. We never see the full number.</li>
-        </ul>
-        <h3>Viewers</h3>
-        <ul>
-          <li>When you scan a code, or open a short link or personal page: the time, the code or link, the type of device and a scrambled visitor ID. The ID is made from your IP address and device type with a key that changes daily, so it can’t follow you from day to day. The app does not store your IP address.</li>
-          <li>If you sign in: your Google account ID, name, email address and profile picture.</li>
-          <li>If you use a button: which action it was and whether it worked. A comment goes straight to YouTube. We keep only its length.</li>
-        </ul>
-        <h3>Everyone</h3>
-        <ul>
-          <li>Messages you send us, with your contact details.</li>
-          <li>If you request free access: the email address you give and the text of your email. An automated AI system reads them to create your access code. This website doesn’t store what you type in the request form.</li>
-          <li>Our hosting provider logs technical data such as IP address, browser type and time of request, to run and protect the service.</li>
-        </ul>
-      </section>
-      <section>
-        <h2>YouTube and Google data</h2>
-        <p>Nudge Beat uses YouTube API Services. By using it you also agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>, and Google handles your data under the <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
-        <p>We ask Google for as little as each person’s use needs:</p>
-        <ul>
-          <li><strong>Creators:</strong> permission to view your YouTube account, so we can confirm that the channel and video are yours. We use it once and don’t keep the access key.</li>
-          <li><strong>Viewers:</strong> permission to manage your YouTube account. Google offers no narrower one that covers subscribing, liking and commenting. We use it only for the button you tap. The access key is encrypted, stays on our server and is deleted when your session ends, after 30 minutes at most.</li>
-        </ul>
-        <p>Our use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
-        <p>You can remove our access at any time on <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google’s permissions page</a>.</p>
-      </section>
-      <section>
-        <h2>Why we use it</h2>
-        <ul>
-          <li>To provide the service you asked for: sign you in, make and open codes, and carry out your taps.</li>
-          <li>To show creators totals for each code. Creators see counts, not the names or email addresses of viewers.</li>
-          <li>To prevent abuse, fix faults, answer messages and meet legal duties.</li>
-        </ul>
-        <p>Depending on the law where you live, we rely on your consent, on our contract with you, on our legitimate interest in running a safe service, or on a legal duty. You can withdraw consent at any time.</p>
-      </section>
-      <section>
-        <h2>Who receives it</h2>
-        <ul>
-          <li>Google and YouTube, to sign you in and carry out your actions.</li>
-          <li>Companies that provide our hosting, database and email, under our instructions.</li>
-          <li>Payment providers: Razorpay for payments from India, and Dodo Payments, the seller of record, for purchases from outside India.</li>
-          <li>Authorities, where the law requires it.</li>
-        </ul>
-        <p>Some of them work outside your country. Where the law requires extra safeguards for that, such as standard contractual clauses, we use them.</p>
-      </section>
-      <section>
-        <h2>How long we keep it</h2>
-        <ul>
-          <li>Viewer access to YouTube: 30 minutes at most.</li>
-          <li>Individual scan and page records: 90 days. After that only totals remain.</li>
-          <li>YouTube channel and video details: refreshed or deleted at least every 30 days.</li>
-          <li>Account data: until you ask us to delete it.</li>
-          <li>Enquiries and free access requests: up to 12 months.</li>
-          <li>Invoices and tax records: as long as the law requires.</li>
-        </ul>
-      </section>
-      <section>
-        <h2>Your rights</h2>
-        <p>You can ask to see, correct, copy or delete your data, object to or limit its use, withdraw consent, or name someone to act for you. These rights come from laws such as India’s Digital Personal Data Protection Act, the EU and UK GDPR, and California law. Write to <a href={mailto('Nudge Beat privacy')}>{company.email}</a>.</p>
-        <p>Our privacy and grievance contact is {company.grievanceContact}, at the same address and on {company.phone}. You can also complain to your data protection authority.</p>
-      </section>
-      <section>
-        <h2>Children</h2>
-        <p>Nudge Beat is meant for adults. We don’t knowingly collect data from anyone under 18 without verifiable consent from a parent. If you think we have, write to us and we will delete it.</p>
-      </section>
-      <section>
-        <h2>Security and changes</h2>
-        <p>Data is encrypted on its way to us and access is limited to people who need it. No system is perfectly safe. If a breach affects you, we will tell you and the authorities as the law requires.</p>
-        <p>If we change this policy we will update the date at the top. If a change matters to how we use your Google data, we will ask you again first.</p>
-      </section>
+      <Section title="What we collect from creators">
+        <Bullets
+          items={[
+            'From your Google sign-in: your Google account ID, email address, name and profile picture.',
+            "From YouTube, with your permission to view your YouTube account: your channel's ID, name and picture, and the title and thumbnail of each video you make a QR code for. We use them to check that the channel and the videos are yours. We read your channel with your permission when you sign in and keep no Google tokens for creators; video details and later updates come from YouTube's public data.",
+            'What you make: your QR codes, their settings and their prompt text.',
+            'Your plan and the state of your subscription. Payments are handled by Dodo Payments, our merchant of record. They send us the payer name, email and subscription details; we never see card or bank details.',
+          ]}
+        />
+      </Section>
+
+      <Section title="What we collect from viewers">
+        <Bullets
+          items={[
+            'From your Google sign-in: your Google account ID, email address, name and profile picture.',
+            'With your permission to manage your YouTube account: a Google access token. We use it only to show whether you already subscribe to the channel or like the video, and to do the actions you tap. It is kept encrypted on our server for at most 30 minutes, then deleted. We never ask for or keep a token that lasts longer.',
+            'The outcome of each action you tap (for example "subscribed", "liked", "comment posted" or the error YouTube gave), and the length of a comment. We never store the text of your comment: it is sent to YouTube once, exactly as you typed it.',
+          ]}
+        />
+      </Section>
+
+      <Section title="What we collect when anyone scans a code">
+        <p>
+          Which code was scanned and when, which page steps followed (page opened, sign-in started
+          or finished, YouTube opened), the kind of device (iOS, Android, computer, other) and a
+          visitor code. The visitor code is made from your IP address and kind of device with a
+          secret key that changes every day, so it cannot be turned back into your address or used
+          to follow you from one day to the next. We do not store IP addresses or your
+          browser&apos;s full user agent.
+        </p>
+      </Section>
+
+      <Section title="How we use it">
+        <Bullets
+          items={[
+            'To sign you in and keep you signed in.',
+            'To check that creators make codes only for videos on their own channel.',
+            'To show viewers the page for a code and to do, on YouTube, only the actions they tap.',
+            'To show creators counts for their codes: scans, sign-ins and actions. Creators see numbers, never who scanned or acted.',
+            'To bill creators who choose a paid plan.',
+            'To keep the service safe: rate limits, abuse checks and error reports.',
+          ]}
+        />
+        <p>
+          We do not sell your data, show ads or use your data for advertising. We do not use it for
+          anything this policy does not describe.
+        </p>
+        <p>
+          {name}&apos;s use and transfer to any other app of information received from Google APIs
+          will adhere to the{' '}
+          <A href={legal.googleUserDataPolicyUrl}>
+            Google API Services User Data Policy
+          </A>
+          , including the Limited Use requirements.
+        </p>
+      </Section>
+
+      <Section title="Who we share it with">
+        <Bullets
+          items={[
+            'Google and YouTube: to sign you in and to do the actions you ask for.',
+            'Dodo Payments: to process payments for creators, as merchant of record under its own terms and privacy policy.',
+            'The companies that run the service for us, only to do that: Render (our servers and web pages), MongoDB Atlas (our database) and Sentry (error reports, which never include tokens or comment text).',
+            'Authorities, when the law requires it.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Cookies and storage on your device">
+        <Bullets
+          items={[
+            'Creators on the web: a secure cookie that keeps you signed in (up to 30 days without use, and never more than 90 days after you last signed in with Google).',
+            'Everyone who signs in: a short-lived cookie that protects the Google sign-in (10 minutes).',
+            'Viewers: during sign-in the page keeps the code you scanned and a one-time sign-in check in this browser tab, until the tab closes.',
+            'The Studio app on a phone keeps its sign-in in the secure storage of your device.',
+          ]}
+        />
+        <p>We use no advertising or tracking cookies.</p>
+      </Section>
+
+      <Section title="How long we keep it">
+        <Bullets
+          items={[
+            'Scan, page and action records: 90 days.',
+            "A viewer's Google access token: at most 30 minutes.",
+            'Your account, channel details and QR codes: until you delete your account. Channel and video details are refreshed from YouTube at least every 30 days.',
+            'Billing records: as long as the law requires.',
+            'Backup copies of our database: up to 8 days, then deleted. A restore from a backup does not bring back an account you deleted.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Your choices">
+        <Bullets
+          items={[
+            <>
+              Remove our access to your Google account at any time on{' '}
+              <A href={legal.googlePermissionsUrl}>Google&apos;s permissions page</A>. We
+              can then no longer act for you. To remove the data we hold as well, delete your
+              account or write to us.
+            </>,
+            `Creators: delete your account in ${name} Studio under Account (you will be asked to sign in again first). Your email, name and picture are removed at once, your sessions end, any Google token we hold is revoked at Google, your codes stop offering actions and a renewing plan is stopped. Counts that identify no one are kept.`,
+            `Viewers: write to ${legal.contactEmail} to delete your account. We do it within 7 days.`,
+            'Deleting your data here does not change what is on YouTube, such as a subscription, a like or a comment. Change those on YouTube.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Children">
+        <p>
+          {name} is for people {legal.minimumAge} or older. Signing in, as a creator or as a viewer,
+          means confirming that you are. We do not knowingly collect data from anyone younger: if we
+          learn that someone under {legal.minimumAge} has an account, we delete it. Without signing in,
+          anyone can still open the video on YouTube from our page, and we keep only the anonymous
+          scan record described above. Comments are never offered on videos made for kids.
+        </p>
+      </Section>
+
+      <Section title="Security">
+        <p>
+          Everything travels over encrypted connections. Viewer tokens are encrypted on our server.
+          We collect as little as the service needs.
+        </p>
+      </Section>
+
+      <Section title="Contact and changes">
+        <p>
+          Questions, complaints, deletion requests and reports of a code that is misused:{' '}
+          {legal.contactEmail}, or by post to {legal.operator}, {legal.address}. When this policy
+          changes we publish the new text here with a new date. Using {name} is also subject to our{' '}
+          <A href="/terms">Terms of Service</A>.
+        </p>
+      </Section>
     </LegalPage>
   );
 }

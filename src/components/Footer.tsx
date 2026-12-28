@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { company, copyrightYear, mailto, product } from '../config';
+import { company, copyrightYear, legal, mailto, product } from '../config';
 import { Logo } from './Logo';
 
 export function Footer() {
@@ -21,8 +21,9 @@ export function Footer() {
           </nav>
           <nav aria-label="Legal">
             <h2>Legal</h2>
-            <Link to="/privacy">Privacy policy</Link>
-            <Link to="/terms">Terms of use</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/terms">Terms of Service</Link>
+            <Link to="/rules">Google and YouTube rules</Link>
             <Link to="/refunds">Refunds and cancellation</Link>
             <Link to="/cookies">Cookies</Link>
             <Link to="/data-deletion">Delete your data</Link>
@@ -42,7 +43,10 @@ export function Footer() {
             © {copyrightYear} <a href={company.url} target="_blank" rel="noopener">{company.legalName}</a>. All rights reserved. Nudge Beat is a brand of {company.legalName}.
           </p>
           <p>
-            Nudge Beat uses YouTube API Services. It is not made, sponsored or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.
+            Nudge Beat uses YouTube API Services: see the{' '}
+            <a href={legal.youtubeTermsUrl} target="_blank" rel="noopener">YouTube Terms of Service</a> and the{' '}
+            <a href={legal.googlePrivacyUrl} target="_blank" rel="noopener">Google Privacy Policy</a>. It is not made, sponsored or endorsed
+            by YouTube or Google. YouTube is a trademark of Google LLC.
           </p>
         </div>
       </div>

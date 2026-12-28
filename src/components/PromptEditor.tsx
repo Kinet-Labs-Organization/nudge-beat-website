@@ -15,11 +15,16 @@ const corners = [
 ] as const;
 type Corner = (typeof corners)[number]['id'];
 
-type Props = { actions: Action[]; onActions: (next: Action[]) => void };
+/** Same limit as the app. The prompt shows on the viewer's phone page, not in the video. */
+export const PROMPT_MAX = 60;
 
-/** A small, working version of the Studio editor. The card can be dragged; it settles in the nearest corner. */
-export function PromptEditor({ actions, onActions }: Props) {
-  const [text, setText] = useState('Scan to subscribe');
+type Props = { actions: Action[]; onActions: (next: Action[]) => void; prompt: string; onPrompt: (text: string) => void };
+
+/**
+ * A small version of the Studio editor. The Studio exports the QR code alone (PNG or SVG); the corner only
+ * notes where the creator will place it in their video. The card can be dragged; it settles in the nearest corner.
+ */
+export function PromptEditor({ actions, onActions, prompt, onPrompt }: Props) {
   const [corner, setCorner] = useState<Corner>('br');
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
   const start = useRef({ x: 0, y: 0 });
@@ -57,17 +62,17 @@ export function PromptEditor({ actions, onActions }: Props) {
           onPointerDown={down} onPointerMove={move} onPointerUp={drop} onPointerCancel={() => setDrag(null)}
         >
           <QRCodeSVG value={product.demoUrl} size={96} level="M" marginSize={1} fgColor="#0B1220" bgColor="#FFFFFF" title="QR code preview" />
-          {text.trim() && <span>{text}</span>}
         </div>
       </div>
 
       <form className="controls" onSubmit={(e) => e.preventDefault()}>
         <div>
-          <label htmlFor="prompt-text">Text on screen</label>
-          <input id="prompt-text" type="text" maxLength={60} value={text} onChange={(e) => setText(e.target.value)} />
+          <label htmlFor="prompt-text">Prompt on the viewer’s phone</label>
+          <input id="prompt-text" type="text" maxLength={PROMPT_MAX} value={prompt} onChange={(e) => onPrompt(e.target.value)} />
+          <p className="hint">Up to {PROMPT_MAX} characters, with no links, email addresses or phone numbers.</p>
         </div>
         <fieldset>
-          <legend>Corner</legend>
+          <legend>Where it will sit in your video</legend>
           <div className="choices">
             {corners.map((c) => (
               <label key={c.id}>
