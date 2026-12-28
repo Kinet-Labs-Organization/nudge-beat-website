@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { growth, pricing, yearlyPrice } from '../config';
-import type { Country } from '../config';
-import { useVisitorCountry } from '../country';
-import { CountrySelect } from './CountrySelect';
 import { GrowthMath } from './GrowthMath';
 
 export type Key = keyof typeof growth.inputs;
@@ -36,20 +33,17 @@ function fromTv(newPerMonth: number, viewsEach: number, keep: number) {
 
 /** What current subscribers earn a creator in each niche, and what TV viewers would add on top. */
 export function Growth() {
-  const visitor = useVisitorCountry();
   const [v, setV] = useState(() => Object.fromEntries(keys.map((k) => [k, growth.inputs[k].start])) as Record<Key, number>);
-  const [viewersIn, setViewersIn] = useState<Country | null>(null);
   const [stage, setStage] = useState(3);
   const [showMath, setShowMath] = useState(false);
   const [picked, setPicked] = useState<string>(growth.startNiche);
 
-  const audience = viewersIn ?? visitor;
   const viewsEach = (v.videos * v.watch) / 100;
   const baseViews = v.subscribers * viewsEach * 12;
   const years = fromTv((v.tv * v.join) / 100, viewsEach, v.keep);
 
   const rows = growth.niches.map((n) => {
-    const rpm = (middle(n.rpm) * middle(audience.rpm)) / growth.nicheTableCountryRpm;
+    const rpm = middle(n.rpm);
     return { name: n.name, range: n.rpm, rpm, base: (baseViews * rpm) / 1000, extra: years.map((y) => (y.views * rpm) / 1000) };
   });
   const widest = Math.max(...rows.map((r) => r.base + r.extra[3]));
@@ -84,9 +78,7 @@ export function Growth() {
         </form>
 
         <div className="future">
-          <div className="places">
-            <CountrySelect id="grow-viewers" label="Most of your viewers are in" value={audience} onChange={setViewersIn} />
-          </div>
+          <p className="rpm-note">{growth.audienceNote}</p>
 
           <fieldset className="switch stages">
             <legend className="sr-only">Point in time</legend>
@@ -135,7 +127,7 @@ export function Growth() {
       <p className="small-print">{growth.caution} <a href={growth.cautionUrl} target="_blank" rel="noopener">{growth.cautionSource}</a></p>
 
       {showMath && (
-        <GrowthMath onClose={() => setShowMath(false)} inputs={v} years={years} niche={mine} audience={audience} plan={plan} />
+        <GrowthMath onClose={() => setShowMath(false)} inputs={v} years={years} niche={mine} plan={plan} />
       )}
     </section>
   );

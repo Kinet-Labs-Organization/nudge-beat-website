@@ -1,5 +1,4 @@
 import { growth, pricing } from '../config';
-import type { Country } from '../config';
 import { Modal } from './Dialogs';
 import type { Key } from './Growth';
 
@@ -15,15 +14,12 @@ type Props = {
   inputs: Record<Key, number>;
   years: { views: number; subscribed: number }[];
   niche: { name: string; range: readonly [number, number]; rpm: number; base: number; extra: number[] };
-  audience: Country;
   plan: number;
 };
 
 /** Every step behind the chart, written out with the visitor's own numbers. */
-export function GrowthMath({ onClose, inputs: v, years, niche, audience, plan }: Props) {
+export function GrowthMath({ onClose, inputs: v, years, niche, plan }: Props) {
   const nicheMid = (niche.range[0] + niche.range[1]) / 2;
-  const countryMid = (audience.rpm[0] + audience.rpm[1]) / 2;
-  const usual = growth.nicheTableCountryRpm;
   const viewsEach = (v.videos * v.watch) / 100;
   const joining = (v.tv * v.join) / 100;
   const stay = (v.keep / 100) ** (1 / 12);
@@ -32,7 +28,7 @@ export function GrowthMath({ onClose, inputs: v, years, niche, audience, plan }:
   return (
     <Modal titleId="math-title" onClose={onClose} wide>
       <h2 id="math-title">How we calculate this</h2>
-      <p>These are the exact steps behind the chart, using your current settings: {niche.name} as the niche and {audience.name} as your viewers’ country. Results are rounded only when shown.</p>
+      <p>These are the exact steps behind the chart, using your current settings and {niche.name} as the niche. Results are rounded only when shown.</p>
       <ol className="math">
         <li>
           <h3>Views from your subscribers in a year</h3>
@@ -41,10 +37,8 @@ export function GrowthMath({ onClose, inputs: v, years, niche, audience, plan }:
         </li>
         <li>
           <h3>What 1,000 views earn (RPM)</h3>
-          <p>We take the middle of the range for your niche, then adjust it to where your viewers are. The niche figures come from mostly US, UK and Canadian viewers, whose average is {usd(usual)}. The adjustment is our own estimate.</p>
-          <p className="sum">Niche: ({usd(niche.range[0], 2)} + {usd(niche.range[1], 2)}) ÷ 2 = {rate(nicheMid)}</p>
-          <p className="sum">{audience.name}: ({usd(audience.rpm[0], 2)} + {usd(audience.rpm[1], 2)}) ÷ 2 = {rate(countryMid)}</p>
-          <p className="sum">{rate(nicheMid)} × {rate(countryMid)} ÷ {usd(usual, 2)} = <b>{rate(niche.rpm)} per 1,000 views</b></p>
+          <p>We take the middle of the range for your niche. The ranges are for viewers mostly in the US, UK and Canada, where ad rates are among the highest.</p>
+          <p className="sum">({usd(niche.range[0], 2)} + {usd(niche.range[1], 2)}) ÷ 2 = <b>{rate(nicheMid)} per 1,000 views</b></p>
         </li>
         <li>
           <h3>What you earn today</h3>
@@ -85,7 +79,7 @@ export function GrowthMath({ onClose, inputs: v, years, niche, audience, plan }:
         <li>It counts ad income only, for monetized channels with long videos. Sponsors, memberships and your own products are not included.</li>
         <li>Your current subscribers stay the same in every year.</li>
         <li>{growth.caution} <a href={growth.cautionUrl} target="_blank" rel="noopener">{growth.cautionSource}</a></li>
-        <li>RPM ranges are reported by creators, not published by YouTube. Countries we have no figures for use a worldwide average of $2 to $4. <a href={growth.rpmUrl} target="_blank" rel="noopener">{growth.rpmSource}</a></li>
+        <li>RPM ranges are reported by creators, not published by YouTube, and are lower where viewers are in countries with lower ad rates. <a href={growth.rpmUrl} target="_blank" rel="noopener">{growth.rpmSource}</a></li>
         <li>For most channels, 8% to 14% of subscribers watching a video is healthy. Our starting value of {growth.inputs.watch.start}% is a very engaged channel. <a href={growth.watchUrl} target="_blank" rel="noopener">{growth.watchSource}</a></li>
       </ul>
       <p className="notice">{growth.honesty.text}</p>

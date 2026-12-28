@@ -22,8 +22,7 @@ Needs Node 22.12 or newer.
 | Company name, address, email, phone, Kinet Labs social links | `company` in `src/config.ts` |
 | Nudge Beat social links (footer, contact page and the search-engine profile list) | `social` in `product` in `src/config.ts` |
 | Pro prices and what Pro includes (keep equal to the app's plan config and Dodo Payments) | `pricing` in `src/config.ts` |
-| RPM by where the viewers are (calculator only) | `countries` in `src/config.ts` |
-| TV figures and their sources, the TV viewers calculator and RPM by niche | `why` and `growth` in `src/config.ts` |
+| TV figures and their sources, the TV viewers calculator and RPM by niche (for viewers mostly in the US, UK and Canada) | `why` and `growth` in `src/config.ts` |
 | Site address, and the Studio sign-in address that "Login" and "Get started" open | `.env` (public values only) |
 | Home page words | `src/pages/Home.tsx` |
 | Page titles and descriptions (search results, link previews, sitemap) | `src/routes.ts` |
@@ -36,7 +35,7 @@ Needs Node 22.12 or newer.
 
 The app is the master text. The Privacy Policy and Terms of Service publish the app's words exactly (`frontend/viewer/src/features/legal/` in the app repo), with the values from its `packages/shared/src/legal.ts` in `legal`. Change the app first, then copy the words here with the new date. The cookies, refunds, data deletion and `/rules` pages, the home page and the FAQ must say the same.
 
-The calculator suggests where the visitor's viewers are from the browser's time zone. Countries without a row in `countries` get a worldwide average RPM. Prices do not depend on the country.
+The calculator uses the same RPM for every visitor: the niche figures for viewers mostly in the US, UK and Canada. It reads nothing from the browser, and prices do not depend on the country.
 
 ## Put it online
 

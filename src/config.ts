@@ -103,33 +103,6 @@ export const pricing = {
 /** The yearly price, used by the TV viewers calculator. */
 export const yearlyPrice = pricing.periods[2].price;
 
-// ---------- Countries: RPM by where the viewers are (used only by the TV viewers calculator) ----------
-export type Country = {
-  name: string;
-  region: string;
-  /** Typical RPM in US dollars per 1,000 views on long videos, by where the viewers are. */
-  rpm: [low: number, high: number];
-  /** Two-letter country code, used to suggest the visitor's own country. */
-  code: string;
-};
-
-export const countries: Country[] = [
-  { name: 'Canada', region: 'Americas', rpm: [3, 8], code: 'CA' },
-  { name: 'United States', region: 'Americas', rpm: [3, 11], code: 'US' },
-  { name: 'Egypt', region: 'Africa', rpm: [0.4, 1.4], code: 'EG' },
-  { name: 'Nigeria', region: 'Africa', rpm: [0.3, 1.2], code: 'NG' },
-  { name: 'South Africa', region: 'Africa', rpm: [0.8, 2.2], code: 'ZA' },
-  { name: 'Australia', region: 'Asia and Pacific', rpm: [4, 9], code: 'AU' },
-  { name: 'India', region: 'Asia and Pacific', rpm: [0.5, 2], code: 'IN' },
-  { name: 'Pakistan', region: 'Asia and Pacific', rpm: [0.2, 1.5], code: 'PK' },
-  { name: 'Philippines', region: 'Asia and Pacific', rpm: [0.4, 1.5], code: 'PH' },
-  { name: 'Germany', region: 'Europe', rpm: [2, 5], code: 'DE' },
-  { name: 'Norway', region: 'Europe', rpm: [3, 7], code: 'NO' },
-  { name: 'United Kingdom', region: 'Europe', rpm: [3, 8], code: 'GB' },
-  // A general worldwide average, for everyone not listed above.
-  { name: 'Another country', region: 'Elsewhere', rpm: [2, 4], code: '' },
-];
-
 // ---------- Why it matters: check the sources again before you change a figure ----------
 export const why = {
   stats: [
@@ -174,7 +147,7 @@ export const growth = {
     join: slider('TV viewers who subscribe each month with Nudge Beat', 2, [0.01, 0.05, 0.1, 0.25, 0.5, 1, 1.5, 2, 3, 4, 5], '%'),
     keep: slider('Still watching a year later', 70, [30, 40, 50, 60, 70, 80, 90], '%'),
   },
-  /** RPM in US dollars per 1,000 views on long videos, for mostly US, UK and Canadian viewers. */
+  /** RPM in US dollars per 1,000 views on long videos, for viewers mostly in the US, UK and Canada. */
   niches: [
     { name: 'Finance and investing', rpm: [8, 20] },
     { name: 'Business and software', rpm: [6, 14] },
@@ -185,8 +158,8 @@ export const growth = {
     { name: 'Entertainment and vlogs', rpm: [0.8, 2.75] },
     { name: 'Music', rpm: [0.75, 1.65] },
   ] satisfies { name: string; rpm: [number, number] }[],
-  /** Average of the US, UK and Canada mid-range RPMs above (7, 5.5 and 5.5). Used to adjust a niche to another country. */
-  nicheTableCountryRpm: 6,
+  /** The niche RPMs above are for these viewers; the calculator uses them for everyone. */
+  audienceNote: 'Ad income uses RPM for viewers mostly in the US, UK and Canada.',
   startNiche: 'Tech reviews',
   /** Shown under the chart and in the pop-up. */
   honesty: {

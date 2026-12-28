@@ -4,7 +4,7 @@ export function Cookies() {
   return (
     <LegalPage title="Cookies" intro="This website sets no cookies. The Nudge Beat app uses only what it needs to keep you signed in, and no advertising or tracking cookies.">
       <Section title="This website">
-        <p>These pages set no cookies and store nothing in your browser. They have no advertising, analytics or tracking tools. Fonts and images come from our own address. The page reads your browser’s time zone to suggest where your viewers are in the TV viewers calculator. That stays in your browser.</p>
+        <p>These pages set no cookies and store nothing in your browser. They have no advertising, analytics or tracking tools. Fonts and images come from our own address.</p>
         <p>This website is hosted by Vercel, which keeps technical logs of requests, such as IP address, browser type and time, to deliver and protect the pages.</p>
       </Section>
       <Section title="The Nudge Beat app">
