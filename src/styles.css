@@ -285,6 +285,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 0; bo
 .price span { font-size: 1.0625rem; color: var(--soft); }
 @media (prefers-reduced-motion: no-preference) { dialog::backdrop { animation: fade 0.3s; } }
 @keyframes rise { from { transform: translateY(14px); opacity: 0; } }
+.plan .free { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); font-size: 0.9375rem; }
 .plan ul { list-style: none; padding: clamp(12px, 3vw, 36px) clamp(24px, 4vw, 48px); align-self: center; }
 .plan li { padding-block: 15px; font-size: 1.0625rem; font-weight: 500; }
 .plan li + li { border-top: 1px solid var(--line); }

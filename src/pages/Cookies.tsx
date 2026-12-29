@@ -5,7 +5,7 @@ export function Cookies() {
     <LegalPage title="Cookies" intro="This website sets no cookies. The Nudge Beat app uses only what it needs to keep you signed in, and no advertising or tracking cookies.">
       <Section title="This website">
         <p>These pages set no cookies and store nothing in your browser. They have no advertising, analytics or tracking tools. Fonts and images come from our own address.</p>
-        <p>This website is hosted by Vercel, which keeps technical logs of requests, such as IP address, browser type and time, to deliver and protect the pages.</p>
+        <p>This website is hosted by Vercel, which keeps short technical logs of requests, such as IP address, browser type and time.</p>
       </Section>
       <Section title="The Nudge Beat app">
         <p>The same list as in our <A href="/privacy">Privacy Policy</A>:</p>
@@ -14,7 +14,7 @@ export function Cookies() {
             'Creators on the web: a secure cookie that keeps you signed in (up to 30 days without use, and never more than 90 days after you last signed in with Google).',
             'Everyone who signs in: a short-lived cookie that protects the Google sign-in (10 minutes).',
             'Viewers: during sign-in the page keeps the code you scanned and a one-time sign-in check in this browser tab, until the tab closes.',
-            'The Studio app on a phone keeps its sign-in in the secure storage of your device.',
+            'When you use the Studio app on a phone, it keeps its sign-in in the secure storage of your device.',
           ]}
         />
         <p>We use no advertising or tracking cookies. These are strictly necessary, so there is no banner to accept.</p>

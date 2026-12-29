@@ -35,7 +35,7 @@ export function Rules() {
                 <td data-label="Permission">Manage your YouTube account (<code>youtube.force-ssl</code>)</td>
                 <td data-label="Who is asked">Viewers</td>
                 <td data-label="What we use it for">To show whether you already subscribe or like, and to do only the action you tap: subscribe, like or post your comment</td>
-                <td data-label="What we keep">The access token, encrypted, for at most 30 minutes. It is revoked when you sign out. We never ask for a token that lasts longer</td>
+                <td data-label="What we keep">The access token, encrypted, for at most 30 minutes. It is also revoked at Google when you sign out. We never ask for a token that lasts longer</td>
               </tr>
             </tbody>
           </table>

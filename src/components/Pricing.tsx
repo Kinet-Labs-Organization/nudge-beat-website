@@ -40,6 +40,7 @@ export function Pricing() {
               ? `That is ${money(period.price / period.months)} a month, ${money(saving)} less than paying monthly.`
               : `Or ${money(periods[2].price)} a year, which saves ${money(monthly * 12 - periods[2].price)}.`}
           </p>
+          <p className="free"><b>Free:</b> {pricing.freeNote}</p>
           <a className="button full" href={product.studioUrl}>Get started</a>
           <p className="hint">{pricing.taxNote} {pricing.trialNote} {pricing.merchantNote}</p>
         </div>

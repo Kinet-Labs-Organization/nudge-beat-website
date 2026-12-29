@@ -44,7 +44,7 @@ export function Privacy() {
         <Bullets
           items={[
             'From your Google sign-in: your Google account ID, email address, name and profile picture.',
-            'With your permission to manage your YouTube account: a Google access token. We use it only to show whether you already subscribe to the channel or like the video, and to do the actions you tap. It is kept encrypted on our server for at most 30 minutes, then deleted. We never ask for or keep a token that lasts longer.',
+            'With your permission to manage your YouTube account: a Google access token. We use it only to show whether you already subscribe to the channel or like the video, and to do the actions you tap. It is kept encrypted on our server for at most 30 minutes, then deleted; when you sign out it is also revoked at Google. We never ask for or keep a token that lasts longer.',
             'The outcome of each action you tap (for example "subscribed", "liked", "comment posted" or the error YouTube gave), and the length of a comment. We never store the text of your comment: it is sent to YouTube once, exactly as you typed it.',
           ]}
         />
@@ -91,7 +91,7 @@ export function Privacy() {
           items={[
             'Google and YouTube: to sign you in and to do the actions you ask for.',
             'Dodo Payments: to process payments for creators, as merchant of record under its own terms and privacy policy.',
-            'The companies that run the service for us, only to do that: Render (our servers and web pages), MongoDB Atlas (our database) and Sentry (error reports, which never include tokens or comment text).',
+            "The companies that run the service for us, only to do that: Render (our servers and the app's web pages), Vercel (the Nudge Beat website, which keeps short technical logs of requests, such as IP address, browser type and time), MongoDB Atlas (our database) and Sentry (error reports, which never include tokens or comment text).",
             'Authorities, when the law requires it.',
           ]}
         />
@@ -103,7 +103,7 @@ export function Privacy() {
             'Creators on the web: a secure cookie that keeps you signed in (up to 30 days without use, and never more than 90 days after you last signed in with Google).',
             'Everyone who signs in: a short-lived cookie that protects the Google sign-in (10 minutes).',
             'Viewers: during sign-in the page keeps the code you scanned and a one-time sign-in check in this browser tab, until the tab closes.',
-            'The Studio app on a phone keeps its sign-in in the secure storage of your device.',
+            'When you use the Studio app on a phone, it keeps its sign-in in the secure storage of your device.',
           ]}
         />
         <p>We use no advertising or tracking cookies.</p>
@@ -113,7 +113,7 @@ export function Privacy() {
         <Bullets
           items={[
             'Scan, page and action records: 90 days.',
-            "A viewer's Google access token: at most 30 minutes.",
+            "A viewer's Google access token: at most 30 minutes, and revoked at Google when you sign out.",
             'Your account, channel details and QR codes: until you delete your account. Channel and video details are refreshed from YouTube at least every 30 days.',
             'Billing records: as long as the law requires.',
             'Backup copies of our database: up to 8 days, then deleted. A restore from a backup does not bring back an account you deleted.',

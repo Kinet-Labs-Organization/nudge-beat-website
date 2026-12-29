@@ -88,7 +88,8 @@ export const pricing = {
     { key: 'year', label: 'Yearly', price: 72, per: 'year', months: 12 },
   ],
   taxNote: 'Prices in USD. Tax is added at checkout where it applies.',
-  trialNote: 'No free trial. You can make and preview codes as drafts for free; they work for viewers while you have Pro.',
+  trialNote: 'No free trial.',
+  freeNote: 'what you have without Pro. Set up QR codes as drafts, free. Codes work for viewers only while you have Pro.',
   merchantNote: 'Dodo Payments sells Pro as merchant of record and processes the payment.',
   /** Only what the app does today. */
   includes: [

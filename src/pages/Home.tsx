@@ -51,7 +51,7 @@ const questions = [
     q: 'What does it cost?',
     a: `Pro costs ${pricing.symbol}${month.price} a month, ${pricing.symbol}${sixMonths.price} every 6 months or ${pricing.symbol}${year.price} a year, in ${pricing.currency}, the same in every country. Tax is added at checkout where it applies. Viewers never pay.`,
   },
-  { q: 'Is there a free trial?', a: 'No. You can make and preview codes as drafts for free. They work for viewers while you have Pro.' },
+  { q: 'Is there a free trial?', a: 'No. Without Pro you have Free, which lets you set up QR codes as drafts. Codes work for viewers only while you have Pro; without it, a scan shows that the creator is not active.' },
   { q: 'Can I get a refund?', a: 'You can stop the renewal at any time, and Pro keeps working until the end of the period you paid for. The rest of a period is not refunded, except where the law requires it.' },
   { q: 'Is there an iPhone or Android app?', a: 'Studio runs on the web. Apps in the App Store and Google Play are planned.' },
 ];
